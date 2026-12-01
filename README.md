@@ -23,3 +23,10 @@
 ```
 
 This example follows the project’s API documentation. It is not a response sample or a promise of free usage. Model availability and charges depend on your account and the current catalog.
+
+
+## Postman 快速上手 / Postman quickstart
+
+[下载集合 / Download collection](./WAMO.postman_collection.json)（在文件页点 Raw 或下载按钮）。在 Postman 里导入 JSON，选中一个私有环境，将自己的 API Key 填入仅本地使用的 `wamo_api_key`。先运行模型列表请求，再把 `model_id` 改成账号可用的聊天模型。发送聊天请求前请核对价格。示例未进行线上实测。
+
+Import the JSON into Postman and set `wamo_api_key` as a local value in a private environment. Run the model list request first, set the collection variable `model_id`, then check the price before sending chat. The collection contains no key and was not tested against the live API.

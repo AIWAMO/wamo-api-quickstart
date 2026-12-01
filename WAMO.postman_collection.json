@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "WAMO 万模汇 | First API Request",
+    "description": "Based on the public WAMO API documentation. Create wamo_api_key in a private Postman environment, using a local value only. Do not share or export your key. Run List available models first and set model_id to an ID accessible to your account. Check the model price before sending the chat request. No live WAMO call was tested for this collection. Docs: https://aiwmh.com/docs | Pricing: https://aiwmh.com/pricing | Sign up: https://aiwmh.com/sign-up",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{wamo_api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://aiwmh.com/v1",
+      "type": "string"
+    },
+    {
+      "key": "model_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. List available models",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/models",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "models"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Send a minimal chat request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/chat/completions",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "chat",
+            "completions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{model_id}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Reply with one word: OK.\"\n    }\n  ],\n  \"stream\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ]
+}

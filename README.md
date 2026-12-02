@@ -37,3 +37,12 @@ Import the JSON into Postman and set `wamo_api_key` as a local value in a privat
 ```text
 https://raw.githubusercontent.com/AIWAMO/wamo-api-quickstart/main/WAMO.postman_collection.json
 ```
+
+
+## Apifox 快速上手 / Apifox quickstart
+
+1. 下载 [WAMO Postman 集合](./WAMO.postman_collection.json)。在自己的 Apifox 项目中打开 **项目设置 → 导入数据 → Postman**，上传 JSON。按 [Apifox 导入文档](https://docs.apifox.com/import-postman)，如果预览里有与集合同名的环境，勾选它，导入后切换到该环境。
+2. 发送前核对 `GET https://aiwmh.com/v1/models` 与 `POST https://aiwmh.com/v1/chat/completions`，两处都只有一个 `/v1`。确认两条请求的 Bearer Token 都引用 `{{wamo_api_key}}`；若没有继承鉴权，请在请求中补上这个变量引用。只把密钥填到私有环境的[本地值](https://docs.apifox.com/global-environment-session-variables)，远程值留空，不要分享或导出密钥。
+3. 先获取模型列表，把 `model_id` 设成账号可用的聊天模型 ID，再核对[价格](https://aiwmh.com/pricing)后发送一条不含敏感信息的短文本。此集合在 Apifox 中的导入和线上调用尚未实测。
+
+In your Apifox project, go to **Project Settings → Import Data → Postman** and upload the same JSON. If an environment with the collection name is offered, import and select it. Verify both URLs above contain exactly one `/v1` and both requests use Bearer `{{wamo_api_key}}`. Set the key as a local value only, leave the remote value blank, and do not share or export the key. List your available models first, set `model_id` to an available chat model, and check [pricing](https://aiwmh.com/pricing) before sending. These steps follow Apifox’s documentation; this import and live calls were not tested.

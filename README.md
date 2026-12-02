@@ -46,3 +46,42 @@ https://raw.githubusercontent.com/AIWAMO/wamo-api-quickstart/main/WAMO.postman_c
 3. 先获取模型列表，把 `model_id` 设成账号可用的聊天模型 ID，再核对[价格](https://aiwmh.com/pricing)后发送一条不含敏感信息的短文本。此集合在 Apifox 中的导入和线上调用尚未实测。
 
 In your Apifox project, go to **Project Settings → Import Data → Postman** and upload the same JSON. If an environment with the collection name is offered, import and select it. Verify both URLs above contain exactly one `/v1` and both requests use Bearer `{{wamo_api_key}}`. Set the key as a local value only, leave the remote value blank, and do not share or export the key. List your available models first, set `model_id` to an available chat model, and check [pricing](https://aiwmh.com/pricing) before sending. These steps follow Apifox’s documentation; this import and live calls were not tested.
+
+
+## Windows PowerShell：不用安装 SDK / No SDK needed
+
+在同一个 PowerShell 窗口运行以下两段。输入密钥时不会回显，也不用把密钥写进命令或脚本。不要打印或分享 `$headers`。
+
+Run both blocks in the same PowerShell window. Enter your WAMO key at the hidden prompt, not in a command or script. Do not print or share `$headers`.
+
+### 1. 获取模型 ID / List model IDs
+
+```powershell
+$base = 'https://aiwmh.com/v1'
+$key = Read-Host 'WAMO API key' -AsSecureString
+$headers = @{ Authorization = 'Bearer ' + ([System.Net.NetworkCredential]::new('', $key)).Password }
+$models = Invoke-RestMethod -UseBasicParsing -Method Get -Uri "$base/models" -Headers $headers -TimeoutSec 30 -MaximumRedirection 0
+$models.data | Select-Object -ExpandProperty id
+```
+
+### 2. 发送一条短文本 / Send one short message
+
+从列表选一个支持聊天的模型 ID，先核对[模型价格](https://aiwmh.com/pricing)。请求超时后，重试前先核对用量。模型列表能打开不代表聊天请求一定成功。
+
+Choose an available chat model ID and check [pricing](https://aiwmh.com/pricing) first. If the chat request times out, check usage before retrying. A successful model-list request does not guarantee chat access.
+
+```powershell
+$modelId = Read-Host 'Chat model ID'
+$body = @{
+  model = $modelId
+  messages = @(@{ role = 'user'; content = 'Reply with one word: OK.' })
+  stream = $false
+} | ConvertTo-Json -Depth 5
+$result = Invoke-RestMethod -UseBasicParsing -Method Post -Uri "$base/chat/completions" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $body -TimeoutSec 60 -MaximumRedirection 0
+$result.choices[0].message.content
+Remove-Variable -Name key,headers -ErrorAction SilentlyContinue
+```
+
+第一步返回 401 时，检查是不是用的万模汇密钥、密钥是否有效；若第二步失败，先核对模型 ID、聊天能力和账号权限。用完关闭窗口。示例依据 [PowerShell 文档](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1)和[万模汇文档](https://aiwmh.com/docs)编写，未使用真实密钥在线实测。
+
+For a 401 in step 1, check that your key belongs to WAMO and is active. For a failure in step 2, check the model ID, chat support, and account access. Close the window when finished. The examples follow the linked docs and were not tested with a live WAMO key.

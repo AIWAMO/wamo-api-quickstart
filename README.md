@@ -37,6 +37,11 @@ Import the JSON into Postman and set `wamo_api_key` as a local value in a privat
 ```text
 https://raw.githubusercontent.com/AIWAMO/wamo-api-quickstart/main/WAMO.postman_collection.json
 ```
+
+建议使用 Postman 桌面版。如果用网页版，请手动选择 [Desktop Agent](https://learning.postman.com/docs/getting-started/basics/about-postman-agent)，让请求从本机发出。
+
+Use the Postman desktop app. In Postman web, manually select [Desktop Agent](https://learning.postman.com/docs/getting-started/basics/about-postman-agent) to send requests from your computer.
+
 **已导入旧版？** 请从上面的链接重新导入。发送前确认两个请求都发往 `https://aiwmh.com`，不要把万模汇密钥用于其他域名。
 
 **Already imported an older copy?** Reimport it from the link above. Before sending either request, confirm it targets `https://aiwmh.com`. Don’t use your WAMO key on another domain.

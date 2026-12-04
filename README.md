@@ -95,3 +95,14 @@ Remove-Variable -Name key,headers -ErrorAction SilentlyContinue
 第一步返回 401 时，检查是不是用的万模汇密钥、密钥是否有效；若第二步失败，先核对模型 ID、聊天能力和账号权限。用完关闭窗口。示例依据 [PowerShell 文档](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1)和[万模汇文档](https://aiwmh.com/docs)编写，未使用真实密钥在线实测。
 
 For a 401 in step 1, check that your key belongs to WAMO and is active. For a failure in step 2, check the model ID, chat support, and account access. Close the window when finished. The examples follow the linked docs and were not tested with a live WAMO key.
+
+
+## Open WebUI 接入 / Open WebUI setup
+
+1. 在自己管理的 Open WebUI 中，进入管理员的 **Settings → Connections**，在 **OpenAI API** 下添加连接。Base URL 填 `https://aiwmh.com/v1`，不要填 `/docs`、`/models` 或 `/chat/completions`。确认域名后，在连接设置中输入万模汇 API Key，不要把密钥贴到聊天、截图或公共实例。
+2. 先点 **Verify Connection**。只想在选择器中显示一个或几个模型时，用 **Model IDs** 填入账号的 `GET /v1/models` 返回的确切 ID。若校验出现 `401` 或 `403`，先核对密钥和权限；手填 ID 并不能解决鉴权错误。
+3. 核对[模型价格](https://aiwmh.com/pricing)后，再发送一条不含敏感信息的简短文本。模型列表能读到不代表该模型能聊天，也不代表工具调用、图片或流式响应都兼容。
+
+In an Open WebUI instance you administer, add an **OpenAI API** connection under **Settings → Connections** and set its URL to `https://aiwmh.com/v1`. Enter the WAMO key only in the private connection settings. Verify the connection first; use **Model IDs** to filter to exact IDs your key can see. If you get `401` or `403`, check the key and permissions rather than working around the error by manually entering a model ID. Check [pricing](https://aiwmh.com/pricing) before sending one short, non-sensitive chat prompt.
+
+依据 [Open WebUI 兼容连接文档](https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/) 和[万模汇文档](https://aiwmh.com/docs)编写，未用真实账户进行端到端测试。 This guide follows the linked integration docs; a live WAMO connection in Open WebUI was not tested.

@@ -106,3 +106,14 @@ For a 401 in step 1, check that your key belongs to WAMO and is active. For a fa
 In an Open WebUI instance you administer, add an **OpenAI API** connection under **Settings → Connections** and set its URL to `https://aiwmh.com/v1`. Enter the WAMO key only in the private connection settings. Verify the connection first; use **Model IDs** to filter to exact IDs your key can see. If you get `401` or `403`, check the key and permissions rather than working around the error by manually entering a model ID. Check [pricing](https://aiwmh.com/pricing) before sending one short, non-sensitive chat prompt.
 
 依据 [Open WebUI 兼容连接文档](https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/) 和[万模汇文档](https://aiwmh.com/docs)编写，未用真实账户进行端到端测试。 This guide follows the linked integration docs; a live WAMO connection in Open WebUI was not tested.
+
+
+## 接入排查与技术支持 / Troubleshooting and support
+
+**查得到模型，但对话报错？** 先从 `GET /v1/models` 复制完整 ID，再到[模型广场](https://aiwmh.com/pricing)按 ID 搜索，核对账号可用分组、接口类型和价格。`/v1/chat/completions` 与 `/v1/responses` 不是同一个接口，模型在目录中可见也不代表你的密钥有权限调用。
+
+**报错怎么反馈？** 联系[万模汇技术支持](mailto:support@aiwmh.com)，附上出错时间和时区、客户端及版本、请求路径、完整模型 ID、HTTP 状态码、请求 ID（如果有）和脱敏报错。不要发送 API Key、Authorization 请求头、完整日志或原始提示词。
+
+**Model listed but chat fails?** Copy the exact ID returned by `GET /v1/models`. Look it up in the [model catalog](https://aiwmh.com/pricing) to check the group, endpoint type, and price. `/v1/chat/completions` and `/v1/responses` are different; a public listing does not grant your key access.
+
+**Need help?** Contact [WAMO technical support](mailto:support@aiwmh.com) with the time and time zone, client version, endpoint path, exact model ID, HTTP status, request ID (if present), and a redacted error. Leave out API keys, authorization headers, full logs, and original prompts.

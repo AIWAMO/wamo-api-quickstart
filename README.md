@@ -181,6 +181,8 @@ try {
 
 在 Node.js 24 上通过模拟响应验证，未使用真实密钥调用万模汇。 / Verified against mock responses on Node.js 24; no live WAMO request was made.
 
+请求超时后，先查用量再决定是否重试。[Node.js 本地复现实验 / Reproduce a POST timeout locally](./nodejs-http-timeout.md)（英文，无需密钥 / English, no key needed）。
+
 ## 接入排查与技术支持 / Troubleshooting and support
 
 **查得到模型，但对话报错？** 先从 `GET /v1/models` 复制完整 ID，再到[模型广场](https://aiwmh.com/pricing)按 ID 搜索，核对账号可用分组、接口类型和价格。`/v1/chat/completions` 与 `/v1/responses` 不是同一个接口，模型在目录中可见也不代表你的密钥有权限调用。

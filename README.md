@@ -158,6 +158,9 @@ try {
   if (!response.ok) {
     await response.body?.cancel();
     console.error(`HTTP ${response.status} on ${path}; no retry or redirect.`);
+    if (chat && (response.status === 504 || response.status === 524)) {
+      console.error('Check usage before retrying; the server may have completed the request.');
+    }
     process.exitCode = 1;
   } else {
     const json = await response.json();

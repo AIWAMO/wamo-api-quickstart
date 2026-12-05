@@ -108,6 +108,79 @@ In an Open WebUI instance you administer, add an **OpenAI API** connection under
 依据 [Open WebUI 兼容连接文档](https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/) 和[万模汇文档](https://aiwmh.com/docs)编写，未用真实账户进行端到端测试。 This guide follows the linked integration docs; a live WAMO connection in Open WebUI was not tested.
 
 
+## Node.js 接入：不装 SDK / Node.js without an SDK
+
+只在本机或服务端运行。通过私有进程环境设置 `WAMO_API_KEY`，不要写进脚本、前端代码或仓库。把下方脚本保存为 `wamo-smoke.mjs`。用 `list` 查看模型 ID；从中选一个账号可用的聊天模型并核对[价格](https://aiwmh.com/pricing)，再运行 `chat`。`chat` 可能计费，超时后先核对用量再重试。
+
+Run this locally or on your server, never in a browser bundle. Provide `WAMO_API_KEY` through a private process environment and save the script as `wamo-smoke.mjs`. Run `list` first. Choose an available chat model and check its [price](https://aiwmh.com/pricing) before running `chat`, which can incur charges. If it times out, check usage before retrying.
+
+```sh
+node wamo-smoke.mjs list
+```
+
+```sh
+node wamo-smoke.mjs chat "YOUR_MODEL_ID"
+```
+
+```js
+// Server-side Node.js only. This script does not retry or follow redirects.
+const [action, model, ...extra] = process.argv.slice(2);
+if (
+  extra.length ||
+  !((action === 'list' && model === undefined) || (action === 'chat' && model?.trim()))
+) {
+  console.error('Usage: node wamo-smoke.mjs list | chat "MODEL_ID"');
+  process.exit(2);
+}
+const key = process.env.WAMO_API_KEY?.trim();
+if (!key) {
+  console.error('Set WAMO_API_KEY in your private process environment.');
+  process.exit(2);
+}
+
+const chat = action === 'chat';
+const path = chat ? '/v1/chat/completions' : '/v1/models';
+const headers = { Authorization: `Bearer ${key}` };
+if (chat) headers['Content-Type'] = 'application/json';
+
+try {
+  const response = await fetch(`https://aiwmh.com${path}`, {
+    method: chat ? 'POST' : 'GET',
+    headers,
+    redirect: 'manual',
+    signal: AbortSignal.timeout(30_000),
+    ...(chat ? { body: JSON.stringify({
+      model,
+      messages: [{ role: 'user', content: 'Reply with one word: OK.' }],
+      stream: false,
+    }) } : {}),
+  });
+  if (!response.ok) {
+    await response.body?.cancel();
+    console.error(`HTTP ${response.status} on ${path}; no retry or redirect.`);
+    process.exitCode = 1;
+  } else {
+    const json = await response.json();
+    if (chat) {
+      const answer = json.choices?.[0]?.message?.content;
+      if (typeof answer !== 'string' || !answer.trim()) throw new Error('Invalid chat response');
+      console.log(answer);
+    } else {
+      if (!Array.isArray(json.data)) throw new Error('Invalid model list');
+      for (const modelInfo of json.data) {
+        if (typeof modelInfo?.id === 'string') console.log(modelInfo.id);
+      }
+    }
+  }
+} catch {
+  console.error(`Request failed or returned an unexpected response on ${path}.`);
+  if (chat) console.error('Check usage before retrying; the server may have completed the request.');
+  process.exitCode = 1;
+}
+```
+
+在 Node.js 24 上通过模拟响应验证，未使用真实密钥调用万模汇。 / Verified against mock responses on Node.js 24; no live WAMO request was made.
+
 ## 接入排查与技术支持 / Troubleshooting and support
 
 **查得到模型，但对话报错？** 先从 `GET /v1/models` 复制完整 ID，再到[模型广场](https://aiwmh.com/pricing)按 ID 搜索，核对账号可用分组、接口类型和价格。`/v1/chat/completions` 与 `/v1/responses` 不是同一个接口，模型在目录中可见也不代表你的密钥有权限调用。

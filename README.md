@@ -112,6 +112,16 @@ In an Open WebUI instance you administer, add an **OpenAI API** connection under
 依据 [Open WebUI 兼容连接文档](https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/) 和[万模汇文档](https://aiwmh.com/docs)编写，未用真实账户进行端到端测试。 This guide follows the linked integration docs; a live WAMO connection in Open WebUI was not tested.
 
 
+## All API Hub：先看模型列表 / List models first
+
+1. 如果你已经使用 All API Hub，在扩展设置里打开 **API 凭据库 → 添加 API 凭据**，类型选 **OpenAI Compatible**，Base URL 填 `https://aiwmh.com/v1`。核对域名后，只在自己信任的浏览器配置中输入万模汇 API Key；这一步不需要站点管理令牌或 Cookie。
+2. 如果只是查模型，把这个凭据的余额与用量查询设为 **禁用**。保存后在凭据卡片点 **在模型列表中打开**。先不要点 **测试 API** 或 **CLI 兼容性测试**：生成类测试可能计费。能读到模型列表，也不等于该模型能聊天或支持特定 CLI。
+3. 扩展会在本地保存完整密钥；界面遮罩不等于加密。不要分享导出内容、备份或含密钥的链接。如果不需要同步，不要把此凭据加入 WebDAV 备份。
+
+In All API Hub, add an **OpenAI Compatible** credential profile with base URL `https://aiwmh.com/v1`. Use a WAMO API key, not an account management token or cookie. For model discovery only, disable balance and usage queries and choose **Open in Model List**, not an API or CLI test. Generative tests can incur charges. The extension stores the full key locally, and exports or backups can contain it. Keep them private.
+
+配置依据 [All API Hub 凭据库文档](https://all-api-hub.qixing1217.top/api-credential-profiles.html)和[万模汇 API 文档](https://aiwmh.com/docs)整理，未用真实账号实测。 The configuration is documentation-based; it was not tested with a live WAMO account.
+
 ## Node.js 接入：不装 SDK / Node.js without an SDK
 
 只在本机或服务端运行。通过私有进程环境设置 `WAMO_API_KEY`，不要写进脚本、前端代码或仓库。把下方脚本保存为 `wamo-smoke.mjs`。用 `list` 查看模型 ID；从中选一个账号可用的聊天模型并核对[价格](https://aiwmh.com/pricing)，再运行 `chat`。`chat` 可能计费，超时后先核对用量再重试。

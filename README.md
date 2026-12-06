@@ -49,6 +49,10 @@ Use the Postman desktop app. In Postman web, manually select [Desktop Agent](htt
 
 
 
+**改了模型 ID，还是用了旧值？** 发送前，在第 2 条请求的 Body 里把鼠标移到 `{{model_id}}` 上，核对显示的值和作用域。当前环境里的同名变量会覆盖集合变量；如果看到旧值，先切换到万模汇专用环境，再修正或移除该环境中的 `model_id`。密钥仍只保存在私有环境的本地值里。参见 [Postman 变量说明](https://learning.postman.com/latest-v-12/docs/use/send-requests/variables/use-variables)。
+
+**Changed the model ID but still seeing the old value?** In request 2’s Body, hover over `{{model_id}}` to check its current value and scope before sending. A variable in the active environment overrides a collection variable with the same name. Select your WAMO-only environment and correct or remove its `model_id`. Keep the API key in a local value in your private environment.
+
 ## Apifox 快速上手 / Apifox quickstart
 
 1. 下载 [WAMO Postman 集合](./WAMO.postman_collection.json)。在自己的 Apifox 项目中打开 **项目设置 → 导入数据 → Postman**，上传 JSON。按 [Apifox 导入文档](https://docs.apifox.com/import-postman)，如果预览里有与集合同名的环境，勾选它，导入后切换到该环境。

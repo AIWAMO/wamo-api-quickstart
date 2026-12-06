@@ -25,6 +25,12 @@
 This example follows the project’s API documentation. It is not a response sample or a promise of free usage. Model availability and charges depend on your account and the current catalog.
 
 
+## Python SDK 快速上手 / Python SDK quickstart
+
+[下载 Python 示例 / Download the Python example](./wamo_python_quickstart.py)。在本机终端运行，密钥输入不会回显。先运行 `list`，选账号可用的聊天模型并核对[价格](https://aiwmh.com/pricing)，再运行 `chat`。该示例不自动重试、不跟随重定向。
+
+Run locally with hidden key input. `list` only fetches the model list; run `chat` separately after checking model access and pricing. Verified with simulated responses, not live calls.
+
 ## Postman 快速上手 / Postman quickstart
 
 [固定版本 v1.0.0 / Versioned release v1.0.0](https://github.com/AIWAMO/wamo-api-quickstart/releases/tag/postman-v1.0.0) · 适合首次接入及复现问题 / For first-time setup and reproducible troubleshooting.

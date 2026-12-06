@@ -27,7 +27,9 @@ This example follows the project’s API documentation. It is not a response sam
 
 ## Postman 快速上手 / Postman quickstart
 
-[下载集合 / Download collection](./WAMO.postman_collection.json)（在文件页点 Raw 或下载按钮）。在 Postman 里导入 JSON，选中一个私有环境，将自己的 API Key 填入仅本地使用的 `wamo_api_key`。首次接入时，打开第 1 条请求（模型列表），单独点 **Send**。把 `model_id` 改成账号可用的聊天模型，核对[价格](https://aiwmh.com/pricing)，再单独发送第 2 条。不要直接点 **Run Collection**：默认会依次运行两条请求，第 2 条可能产生费用。示例未进行线上实测。
+[固定版本 v1.0.0 / Versioned release v1.0.0](https://github.com/AIWAMO/wamo-api-quickstart/releases/tag/postman-v1.0.0) · 适合首次接入及复现问题 / For first-time setup and reproducible troubleshooting.
+
+[下载 v1.0.0 集合 / Download v1.0.0 collection](https://github.com/AIWAMO/wamo-api-quickstart/blob/488663ce9bc98cfbcc12a6d60136365639dbfa89/WAMO.postman_collection.json)（在文件页点 Raw 或下载按钮）。在 Postman 里导入 JSON，选中一个私有环境，将自己的 API Key 填入仅本地使用的 `wamo_api_key`。首次接入时，打开第 1 条请求（模型列表），单独点 **Send**。把 `model_id` 改成账号可用的聊天模型，核对[价格](https://aiwmh.com/pricing)，再单独发送第 2 条。不要直接点 **Run Collection**：默认会依次运行两条请求，第 2 条可能产生费用。示例未进行线上实测。
 
 Import the JSON into Postman and set `wamo_api_key` as a local value in a private environment. For initial setup, open request 1 (model list) and select **Send**. Set the collection variable `model_id` to a chat model available to your account and check its [price](https://aiwmh.com/pricing) before sending request 2 separately. Don’t use **Run Collection** for this check: it runs both requests by default, and the second request may incur charges. The collection contains no key and was not tested against the live API.
 
@@ -35,7 +37,7 @@ Import the JSON into Postman and set `wamo_api_key` as a local value in a privat
 **直接导入，无需下载文件 / Import without downloading:** 复制下面的地址，粘贴到 Postman 的 **Import** 中。Copy the URL below and paste it into **Import** in Postman.
 
 ```text
-https://raw.githubusercontent.com/AIWAMO/wamo-api-quickstart/main/WAMO.postman_collection.json
+https://raw.githubusercontent.com/AIWAMO/wamo-api-quickstart/488663ce9bc98cfbcc12a6d60136365639dbfa89/WAMO.postman_collection.json
 ```
 
 建议使用 Postman 桌面版。如果用网页版，请手动选择 [Desktop Agent](https://learning.postman.com/docs/getting-started/basics/about-postman-agent)，让请求从本机发出。
@@ -55,7 +57,7 @@ Use the Postman desktop app. In Postman web, manually select [Desktop Agent](htt
 
 ## Apifox 快速上手 / Apifox quickstart
 
-1. 下载 [WAMO Postman 集合](./WAMO.postman_collection.json)。在自己的 Apifox 项目中打开 **项目设置 → 导入数据 → Postman**，上传 JSON。按 [Apifox 导入文档](https://docs.apifox.com/import-postman)，如果预览里有与集合同名的环境，勾选它，导入后切换到该环境。
+1. 下载 [WAMO Postman 集合 v1.0.0](https://github.com/AIWAMO/wamo-api-quickstart/blob/488663ce9bc98cfbcc12a6d60136365639dbfa89/WAMO.postman_collection.json)。在自己的 Apifox 项目中打开 **项目设置 → 导入数据 → Postman**，上传 JSON。按 [Apifox 导入文档](https://docs.apifox.com/import-postman)，如果预览里有与集合同名的环境，勾选它，导入后切换到该环境。
 2. 发送前核对 `GET https://aiwmh.com/v1/models` 与 `POST https://aiwmh.com/v1/chat/completions`，两处都只有一个 `/v1`。确认两条请求的 Bearer Token 都引用 `{{wamo_api_key}}`；若没有继承鉴权，请在请求中补上这个变量引用。只把密钥填到私有环境的[本地值](https://docs.apifox.com/global-environment-session-variables)，远程值留空，不要分享或导出密钥。
 3. 先获取模型列表，把 `model_id` 设成账号可用的聊天模型 ID，再核对[价格](https://aiwmh.com/pricing)后发送一条不含敏感信息的短文本。此集合在 Apifox 中的导入和线上调用尚未实测。
 

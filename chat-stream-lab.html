@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HTTP 200，网页没字？｜万模汇离线实验</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0c1421;color:#edf4fe}*{box-sizing:border-box}main{max-width:58rem;margin:auto;padding:clamp(1rem,5vw,4rem)}h1{font-size:clamp(2rem,6vw,3.7rem);margin:.5rem 0;letter-spacing:-.04em}p{line-height:1.65}.kicker{color:#9be9d9;font-size:.86rem;font-weight:700;letter-spacing:.12em}.muted{color:#b0c1d6}button{font:inherit;padding:.75rem 1rem;min-height:44px;margin:.25rem .2rem .25rem 0;border-radius:.6rem;background:#1b2b41;color:inherit;border:1px solid #58708a;cursor:pointer}button:hover,button[aria-pressed=true]{background:#a1eddb;color:#101b26}button:focus-visible,a:focus-visible{outline:3px solid #ffe09d;outline-offset:3px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1.4rem 0}.card{border:1px solid #354a63;border-radius:1rem;padding:1rem;background:#141f30;min-width:0}h2{font-size:1rem;margin:0 0 .65rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-top:0;color:#c4edea}code{overflow-wrap:anywhere}output{display:block;min-height:3rem;font-size:1.5rem;font-weight:700}a{color:#9be9d9}.minor{font-size:.87rem}noscript{display:block;color:#ffe09d}</style>
+</head><body><main>
+<p class="kicker">万模汇实验室 · OFFLINE LAB</p><h1>HTTP 200，网页没字？</h1>
+<p class="muted">用同一条模拟回复对比普通文本和流式文本。不需要 API Key，页面不会发送网络请求。</p>
+<div role="group" aria-label="选择回复方式">
+<button id="plain" aria-pressed="true">普通回复</button><button id="stream" aria-pressed="false">流式回复</button>
+</div>
+<section><div class="card"><h2 id="wire-title">返回 JSON</h2><pre id="wire"></pre></div><div class="card"><h2>网页显示什么？</h2><output id="answer" aria-live="polite"></output><p><code id="path"></code></p><p id="detail" class="muted"></p><button id="next" hidden>读取下一段</button></div></section>
+<noscript>开启 JavaScript 后可以操作离线示例。</noscript>
+<p class="muted minor">仅模拟 Chat Completions 的普通文本回复；不展示真实 SSE 传输、工具调用或供应商计费。</p>
+<p><a href="https://github.com/AIWAMO/wamo-api-quickstart#readme" rel="noreferrer">接下来：查看万模汇首次接入指南</a></p>
+<script>
+const full = { choices: [{ message: { content: '你好，API！' } }] };
+const chunks = [
+  { choices: [{ delta: { role: 'assistant' } }] },
+  { choices: [{ delta: { content: '你好，' } }] },
+  { choices: [{ delta: { content: 'API！' } }] },
+  { choices: [{ delta: {}, finish_reason: 'stop' }] },
+  { choices: [], usage: { total_tokens: 8 } }
+];
+const textOf = (obj, field) => {
+  const value = obj?.choices?.[0]?.[field]?.content;
+  return typeof value === 'string' ? value : '';
+};
+function append(current, chunk) { return current + textOf(chunk, 'delta'); }
+const $ = (id) => document.getElementById(id);
+let index = 0, collected = '';
+function renderWire(value) { $('wire').textContent = JSON.stringify(value, null, 2); }
+function plain() {
+  $('plain').setAttribute('aria-pressed', 'true');
+  $('stream').setAttribute('aria-pressed', 'false');
+  $('wire-title').textContent = '返回 JSON';
+  $('path').textContent = 'choices[0].message.content';
+  $('detail').textContent = '普通回复：从 message 里取一次正文。';
+  $('answer').textContent = textOf(full, 'message') || '（空）';
+  $('next').hidden = true;
+  renderWire(full);
+}
+function advance() {
+  if (index >= chunks.length) return;
+  const chunk = chunks[index++];
+  collected = append(collected, chunk);
+  renderWire(chunk);
+  $('wire-title').textContent = '流式事件 ' + index + ' / ' + chunks.length;
+  $('answer').textContent = collected || '（尚无正文）';
+  $('detail').textContent = textOf(chunk, 'delta') ? '这一段有正文，追加到之前的结果。' : '这一段没有正文，不追加。';
+  if (index === chunks.length) $('detail').textContent += ' 演示结束。点「重新播放」可再走一遍。';
+  $('next').textContent = index >= chunks.length ? '重新播放' : '读取下一段';
+}
+function stream() {
+  index = 0; collected = '';
+  $('plain').setAttribute('aria-pressed', 'false');
+  $('stream').setAttribute('aria-pressed', 'true');
+  $('path').textContent = 'choices[0]?.delta?.content';
+  $('next').hidden = false;
+  advance();
+}
+$('plain').addEventListener('click', plain);
+$('stream').addEventListener('click', stream);
+$('next').addEventListener('click', () => index < chunks.length ? advance() : stream());
+plain();
+</script></main></body></html>

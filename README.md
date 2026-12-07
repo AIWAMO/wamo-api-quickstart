@@ -31,6 +31,12 @@ This example follows the project’s API documentation. It is not a response sam
 
 Run locally with hidden key input. `list` only fetches the model list; run `chat` separately after checking model access and pricing. Verified with simulated responses, not live calls.
 
+## Vercel AI SDK 快速上手 / Vercel AI SDK quickstart
+
+[查看 Node.js 接入示例 / Open the Node.js guide](./vercel-ai-sdk-quickstart.md)。先离线验证 SDK 请求的地址、鉴权头和模型 ID。选好聊天模型并核对价格后，再单独发一次真实请求。
+
+Verify the endpoint, authorization header, and model ID with a local mock. Choose a chat model and check pricing before sending a separate live request.
+
 ## Postman 快速上手 / Postman quickstart
 
 [固定版本 v1.0.0 / Versioned release v1.0.0](https://github.com/AIWAMO/wamo-api-quickstart/releases/tag/postman-v1.0.0) · 适合首次接入及复现问题 / For first-time setup and reproducible troubleshooting.

@@ -61,9 +61,10 @@ console.log('OK: one offline POST; expected path, headers and parsed text.');
 
 ## 2. 真正接入时｜Make one deliberate live request
 
-- 在 [万模汇官网](https://aiwmh.com/?utm_source=github&utm_medium=developer_docs&utm_campaign=quickstart&utm_content=vercel_ai_sdk) 创建自己的 API Key，只放在服务端环境变量 `WAMO_API_KEY`；不要用前端可见的环境变量，也不要把密钥贴进命令、截图或 GitHub。
+- [注册万模汇](https://aiwmh.com/sign-up?utm_source=github&utm_medium=developer_docs&utm_campaign=quickstart&utm_content=vercel_ai_sdk)，已有账号请[登录](https://aiwmh.com/sign-in)。在控制台创建 API Key，只放在服务端环境变量 `WAMO_API_KEY`；不要用前端可见的环境变量，也不要把密钥贴进命令、截图或 GitHub。
 - 用 [模型列表与首次请求快速入门](./README.md) 查出当前账号可用的 **聊天模型** ID，放入 `WAMO_MODEL`。先看[计费](https://aiwmh.com/pricing)。模型列表可读不等于聊天请求一定成功。
-- Save as `wamo-chat.mjs`. This second example **sends a real request** and may use paid quota. Only run it after you have chosen the model and checked pricing.
+- [Create a WAMO account](https://aiwmh.com/sign-up?utm_source=github&utm_medium=developer_docs&utm_campaign=quickstart&utm_content=vercel_ai_sdk) or [sign in](https://aiwmh.com/sign-in), then create an API key in the dashboard. Set `WAMO_API_KEY` on the server only. Use the [model-list guide](./README.md) to find a chat model available to your account, set its exact ID as `WAMO_MODEL`, and check [pricing](https://aiwmh.com/pricing).
+- Save as `wamo-chat.mjs`. This example **sends a real request** and may incur charges. Run it only after checking access and pricing.
 
 ```js
 import { generateText } from 'ai';

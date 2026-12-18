@@ -10,4 +10,4 @@
 
 [万模汇：从模型列表到首次调用](./README.md) · [接口文档](https://aiwmh.com/docs)
 
-**English:** Download the HTML and open it locally. Compare one complete `message.content` with several `delta.content` events. Chunks without text are intentionally ignored. No API key, dependency, network request, or billing is involved in the simulation.
+**English:** Open the [English offline lab file](./chat-stream-lab-en.html), use **Download raw file** (the download icon), and open the saved HTML in your browser. Select **Full response** or **Streamed response**; use **Read next event** to step through the stream. No account, API key, network request, or billing is needed for the simulation.

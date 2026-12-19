@@ -1,6 +1,6 @@
 # HTTP 200，网页没字？用离线实验看懂 Chat Completions 文本
 
-[打开文件页下载 chat-stream-lab.html](./chat-stream-lab.html)，点击 GitHub 的下载按钮把文件保存到本机，再用浏览器打开。无需密钥、依赖、账号或服务器。打开文件本身不会请求联网；点击末尾的外部链接才会离开示例。
+[直接下载中文版 HTML](https://github.com/AIWAMO/wamo-api-quickstart/releases/download/stream-lab-v1.0.0/chat-stream-lab.html)或[英文版 HTML](https://github.com/AIWAMO/wamo-api-quickstart/releases/download/stream-lab-v1.0.0/chat-stream-lab-en.html)，再用浏览器打开。无需密钥、依赖、账号或服务器。打开文件本身不会请求联网；点击末尾的外部链接才会离开示例。
 
 1. 选「普通回复」：读取 `choices[0].message.content`，整句一次出现。
 2. 选「流式回复」：点「读取下一段」。有文本的 `choices[0]?.delta?.content` 逐段追加；只有角色、结束标记或用量的事件不追加。
@@ -10,4 +10,4 @@
 
 [万模汇：从模型列表到首次调用](./README.md) · [接口文档](https://aiwmh.com/docs)
 
-**English:** Open the [English offline lab file](./chat-stream-lab-en.html), use **Download raw file** (the download icon), and open the saved HTML in your browser. Select **Full response** or **Streamed response**; use **Read next event** to step through the stream. No account, API key, network request, or billing is needed for the simulation.
+**English:** [Download the English HTML](https://github.com/AIWAMO/wamo-api-quickstart/releases/download/stream-lab-v1.0.0/chat-stream-lab-en.html) and open the saved file in your browser. Select **Full response** or **Streamed response**; use **Read next event** to step through the stream. No account, API key, network request, or billing is needed for the simulation.

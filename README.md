@@ -6,6 +6,8 @@
 
 **发第一次请求 / Make your first request:** [Postman](#postman-快速上手--postman-quickstart) · [Python SDK](#python-sdk-快速上手--python-sdk-quickstart)
 
+**应用接入 / App setup:** [Subtitle Edit：试译两条字幕 / Translate two test cues](./subtitle-edit-quickstart.md)
+
 ## 中文：从模型列表到第一次请求
 
 1. [注册万模汇](https://aiwmh.com/sign-up)；已有账号请[登录](https://aiwmh.com/sign-in)。进入账号后创建 API Key。密钥只在本地配置，不要贴到 GitHub、聊天截图或前端代码。

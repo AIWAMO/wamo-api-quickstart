@@ -77,6 +77,8 @@ Use the Postman desktop app. In Postman web, manually select [Desktop Agent](htt
 
 **Changed the model ID but still seeing the old value?** In request 2’s Body, hover over `{{model_id}}` to check its current value and scope before sending. A variable in the active environment overrides a collection variable with the same name. Select your WAMO-only environment and correct or remove its `model_id`. Keep the API key in a local value in your private environment.
 
+**其他客户端 / Other API clients:** [Hoppscotch：导入后核对鉴权继承 / Check inherited auth](https://github.com/hoppscotch/hoppscotch/discussions/6929) · [Bruno：导入并检查本地集合 / Import and inspect the local collection](https://github.com/usebruno/bruno/discussions/10096)。只验证了导入结果，未发送真实请求。 Import output verified; no live request sent.
+
 ## Apifox 快速上手 / Apifox quickstart
 
 1. 下载 [WAMO Postman 集合 v1.0.0](https://github.com/AIWAMO/wamo-api-quickstart/blob/488663ce9bc98cfbcc12a6d60136365639dbfa89/WAMO.postman_collection.json)。在自己的 Apifox 项目中打开 **项目设置 → 导入数据 → Postman**，上传 JSON。按 [Apifox 导入文档](https://docs.apifox.com/import-postman)，如果预览里有与集合同名的环境，勾选它，导入后切换到该环境。

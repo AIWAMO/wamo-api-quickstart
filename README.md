@@ -235,3 +235,54 @@ try {
 **Model listed but chat fails?** Copy the exact ID returned by `GET /v1/models`. Look it up in the [model catalog](https://aiwmh.com/pricing) to check the group, endpoint type, and price. `/v1/chat/completions` and `/v1/responses` are different; a public listing does not grant your key access.
 
 **Need help?** Contact [WAMO technical support](mailto:support@aiwmh.com) with the time and time zone, client version, endpoint path, exact model ID, HTTP status, request ID (if present), and a redacted error. Leave out API keys, authorization headers, full logs, and original prompts.
+
+
+## Pydantic AI 接入 / Pydantic AI quickstart
+
+Pydantic AI 2.83.0：第三方兼容接口建议使用 `OpenAICompatibleProvider` 和 `OpenAIChatModel`，而不是默认的 Responses API。基础地址填 `https://aiwmh.com/v1`，不要填完整的 `/chat/completions`。参见 [官方兼容接口说明](https://github.com/pydantic/pydantic-ai/blob/main/docs/models/compatible-apis.md)。
+
+For a third-party Chat Completions endpoint, use `OpenAICompatibleProvider` with `OpenAIChatModel`. This keeps the provider distinct from OpenAI and avoids assuming Responses API support. Choose a chat model ID visible to your own account via the model-list step above; check [pricing](https://aiwmh.com/pricing) before running the following live example.
+
+使用 Python 3.12 的独立虚拟环境 / In a Python 3.12 virtual environment:
+
+```bash
+python -m pip install "pydantic-ai-slim[openai]==2.83.0" "openai==3.74.1" "httpx2==2.18.1"
+```
+
+下面会请求真实接口，可能计费。先核对模型及价格，不要填写或分享任何其他服务的密钥。 This example makes a real, potentially billable request. Enter your WAMO key only at the local hidden prompt.
+
+```python
+import asyncio
+import os
+from getpass import getpass
+
+os.environ["PYDANTIC_AI_NO_VERSION_CHECK"] = "1"
+
+import httpx2
+from openai import AsyncOpenAI
+from pydantic_ai import Agent
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openai_compatible import OpenAICompatibleProvider
+
+async def main():
+    model_id = input("Available chat model ID: ").strip()
+    if not model_id or input("Checked model price? Type yes: ") != "yes":
+        return
+    key = getpass("WAMO API key: ")
+    if not key:
+        return
+    async with httpx2.AsyncClient(follow_redirects=False, trust_env=False) as http:
+        client = AsyncOpenAI(base_url="https://aiwmh.com/v1", api_key=key,
+                             http_client=http, max_retries=0, timeout=30)
+        model = OpenAIChatModel(model_id, provider=OpenAICompatibleProvider(
+            "wamo", openai_client=client))
+        agent = Agent(model, retries=0)
+        result = await agent.run("Reply with one word: OK.")
+        print(result.output)
+
+asyncio.run(main())
+```
+
+**离线验证 / Offline verification (2026-12-23):** 使用上述固定版本和模拟 HTTP transport 验证：`/v1` 与 `/v1/` 均生成 `/v1/chat/completions`；仅填域名会漏掉 `/v1`，填完整聊天路径会重复拼接。模拟 401、429 在关闭重试后各只发送一次；普通模拟响应解析出 `OK`。模型 ID 保留斜杠。未联机验证真实模型、工具调用或 Responses API。
+
+The same pinned packages were checked with a mock HTTP transport: `/v1` and `/v1/` resolve correctly, a bare host omits `/v1`, and a full chat path is appended twice. Mock 401 and 429 each produced one request with retries disabled. A simulated reply returned `OK`. Model IDs containing a slash were preserved. No live WAMO call was made; tool calling and Responses API compatibility were not tested. The sample disables automatic HTTP redirects and environment-proxy inheritance; check usage before retrying a timed-out request.

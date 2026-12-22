@@ -286,3 +286,52 @@ asyncio.run(main())
 **离线验证 / Offline verification (2026-12-23):** 使用上述固定版本和模拟 HTTP transport 验证：`/v1` 与 `/v1/` 均生成 `/v1/chat/completions`；仅填域名会漏掉 `/v1`，填完整聊天路径会重复拼接。模拟 401、429 在关闭重试后各只发送一次；普通模拟响应解析出 `OK`。模型 ID 保留斜杠。未联机验证真实模型、工具调用或 Responses API。
 
 The same pinned packages were checked with a mock HTTP transport: `/v1` and `/v1/` resolve correctly, a bare host omits `/v1`, and a full chat path is appended twice. Mock 401 and 429 each produced one request with retries disabled. A simulated reply returned `OK`. Model IDs containing a slash were preserved. No live WAMO call was made; tool calling and Responses API compatibility were not tested. The sample disables automatic HTTP redirects and environment-proxy inheritance; check usage before retrying a timed-out request.
+
+
+## R / RStudio 与 Positron 接入 / R and Positron quickstart
+
+面向数据分析开发者：先在本地用虚构数据做一次文本请求，不要把原始客户数据、代码库或数据表传给模型。For data-analysis developers, start with a synthetic summary, not a real customer dataset or source tree. [注册 / Sign up](https://aiwmh.com/sign-up) · [登录 / Sign in](https://aiwmh.com/sign-in). Create a WAMO key and choose an available Chat Completions model from the model-list step above; check its account-specific [price](https://aiwmh.com/pricing) before connecting or calling a model.
+
+### Positron / Posit Assistant (2026.11+)
+
+在命令面板运行 **Posit Assistant: Configure AI Providers**，选择 **Add provider or engine → Add custom provider…**，名称填 WAMO，类型选 OpenAI Compatible。Base URL 填 `https://aiwmh.com/v1`，只在可信的本地凭据输入框填自己的 WAMO Key。新版建议独立自定义 Provider，而不是旧版单一的 OpenAI Compatible 项；2026.10 已迁移旧设置到 `providers.json`。不要在 JSON 中写入密钥。
+
+In Positron 2026.11+, open **Posit Assistant: Configure AI Providers**, select **Add provider or engine → Add custom provider…**, name it WAMO and select OpenAI Compatible. Use `https://aiwmh.com/v1` (not the complete chat endpoint); enter the key in the trusted client credential field, not in the provider JSON file. Use a separate custom entry rather than repurposing the legacy singleton. Selecting or saving a provider does not prove that chat or agent tools work; use a synthetic project and review what data the assistant can access. Agent steps may incur additional calls and costs.
+
+[Positron provider docs](https://positron.posit.co/assistant-providers.html) · [Posit Assistant custom providers](https://assistant.posit.co/docs/getting-started/providers/#custom-providers). GUI and live requests have not been tested. / 此路径依据当前官方文档整理，未实测界面或线上请求。
+
+### R / ellmer 0.5.2 (Chat Completions)
+
+使用 `chat_openai_compatible()` 而非 `chat_openai()`：后者在新版 ellmer 中调用 Responses API。安装 ellmer（此例按 0.5.2 源码核对），在安全的本地进程环境中设置 `WAMO_API_KEY`，不要在脚本或项目的 .Renviron 里填写实际密钥。用完关闭本地进程。
+
+Use `chat_openai_compatible()` rather than `chat_openai()`, which targets Responses in current ellmer. Install ellmer, provide `WAMO_API_KEY` through your private local process environment, not in source or a project .Renviron, and choose the exact chat model ID. Run only after confirming price; this sends a potentially billable request.
+
+```r
+# install.packages("ellmer")
+wamo_example <- function() {
+  if (utils::packageVersion("ellmer") != "0.5.2")
+    stop("Review the installed ellmer version before using this example.")
+  credentials <- function() {
+    key <- Sys.getenv("WAMO_API_KEY")
+    if (!nzchar(key)) stop("Set WAMO_API_KEY in your private environment.")
+    key
+  }
+  model <- trimws(readline("Available chat model ID: "))
+  if (!nzchar(model) || readline("Price checked? Type yes: ") != "yes")
+    return(invisible(NULL))
+  old <- options(ellmer_max_tries = 1, ellmer_timeout_s = 30)
+  on.exit(options(old), add = TRUE)
+  chat <- ellmer::chat_openai_compatible(
+    base_url = "https://aiwmh.com/v1", name = "WAMO",
+    model = model, credentials = credentials, echo = "none"
+  )
+  # Synthetic aggregate values; no files or real rows are uploaded.
+  demo <- c(12, 18, 24)
+  prompt <- sprintf("Synthetic test: n=%d, mean=%.1f. Summarize in one sentence.",
+                    length(demo), mean(demo))
+  print(chat$chat(prompt))
+}
+wamo_example()
+```
+
+**Source review (2026-12-23) / 源码核对：** [ellmer v0.5.2 provider](https://github.com/tidyverse/ellmer/blob/v0.5.2/R/provider-openai-compatible.R) appends `/chat/completions` and adds Bearer auth; [request helper](https://github.com/tidyverse/ellmer/blob/v0.5.2/R/httr2.R) defaults to up to three tries, limited to one here; [Chat implementation](https://github.com/tidyverse/ellmer/blob/v0.5.2/R/chat.R) uses non-streaming for `echo = "none"`. On a timeout or 429, verify usage before retrying. No R runtime or live WAMO test was performed; no tool-calling, structured-output, or price-estimate guarantee. 这里只核对源码，未在 R 运行时或真实接口实测；出现超时或 429 先查用量，再决定是否重试。实际费用以万模汇控制台为准，不以 SDK 的估算为准。
